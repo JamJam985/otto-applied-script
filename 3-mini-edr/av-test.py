@@ -31,4 +31,6 @@ elif system == "Linux":
 elif system == "Darwin":
     print("MacOS upptäckt. Vänligen kör skriptet på Windows\nProgrammet avslutas")
     exit()
+else:
+    print(f"Okänt operativsystem {system}. Vänligen kör skriptet på Windows\nProgrammet avslutas")
 

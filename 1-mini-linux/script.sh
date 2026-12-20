@@ -25,4 +25,18 @@ echo "--------------Nätverksinformation--------------"
 echo "Ip-adress: $(ip -4 -o addr show eth0 | awk '{print $4}' | cut -d/ -f1)"
 echo "Mac-adress: $(cat /sys/class/net/eth0/address)"
 echo "Standard gateway: $(ip route | grep default | awk '{print $3}')"
+echo ""
+echo "------------Information om clipboard-----------" #taget från linPEAS
+echo "Senast kopierad text: $(xclip -o 2>/dev/null)"
+echo ""
+echo "--------------Information om VM----------------"
+if command -v systemd-detect-virt >/dev/null 2>&1; then #detekterar om man använder VM, från linPEAS
+	VIRT=$(systemd-detect-virt)
+	if [ "$VIRT" = "none" ]; then
+		echo "Du använder inte en virtuell maskin"
+	else 
+		echo "Virtuell maskin upptäckt:  $VIRT" 
+	fi
+fi 
+
 
